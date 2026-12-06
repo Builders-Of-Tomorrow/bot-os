@@ -1,29 +1,32 @@
 # BOT OS
 
-**Secure development governance for AI-assisted software engineering.**
+> A secure development governance layer that audits AI-proposed code changes through an immutable Proof Ledger and a human-in-the-loop approval gate, before any change reaches a repository.
 
-BOT OS is a governance layer that verifies AI-proposed code changes through an immutable Proof Ledger and a human-in-the-loop approval gate before any repository update occurs.
+## What is BOT OS?
 
-## Principles
+BOT OS is the governance identity for the Builders of Tomorrow engineering practice. It sits between AI coding assistants and your repositories and verifies every proposed change before it can be merged.
 
-- **Immutable Proof Ledger** — every governance action (proposals, reviews, approvals, rejections, merges, verifications) is recorded as tamper-evident evidence.
-- **Human-in-the-loop** — no AI-proposed change reaches a repository without explicit human approval.
-- **Phase 0 verification** — before the GitHub App is registered, baseline checks (Claude connection, branch protection) must pass and be recorded as immutable evidence.
-- **Least-privilege writes** — write capabilities are proposed, approved, and revoked individually, never granted wholesale.
-- **Auditable autonomy** — automated safety checks run on a schedule and surface failures in real time.
+Core capabilities:
+
+- **Immutable Proof Ledger** — every governance event (proposal, AI review, human approval, rejection, merge, safety check) is recorded as tamper-evident evidence with a timestamp, actor, and outcome.
+- **Human-in-the-Loop Approval** — no AI-proposed change is merged until a human reviewer explicitly approves it.
+- **Automated Safety Verification** — branch protection and code-scanning status are continuously verified for every tracked repository, with failures surfaced immediately.
+- **Write-Capability Governance** — GitHub App write access is granted one capability at a time, proposed, approved, and recorded before activation. Write access is never granted wholesale.
+
+This repository is the **public flagship** for BOT OS. It demonstrates the governance posture and serves as the monitored identity. The internal blueprint source remains private.
+
+## Repository posture
+
+| Check | Status |
+|---|---|
+| Branch protection (`main`) | Enforced — 1 approving review, enforced on admins, no force pushes |
+| Code scanning (CodeQL) | Default setup, GitHub-hosted |
+| Visibility | Public |
+
+## Governance model
+
+See [GOVERNANCE.md](./GOVERNANCE.md) for the full governance model, the Proof Ledger, the approval workflow, and the write-capability lifecycle.
 
 ## Status
 
-This repository is the **public identity and governance surface** for BOT OS. The governance engine, Proof Ledger, and blueprint source are operated privately.
-
-## Verification
-
-This repository is continuously verified for:
-- Branch protection on `main`
-- Code scanning (CodeQL)
-
-A live governance dashboard reports the current status across all monitored repositories.
-
----
-
-© Builders Of Tomorrow
+BOT OS is in active development. The governance layer, Proof Ledger, and approval surfaces are live; AI-agent write integration is gated behind human approval.
